@@ -2,5 +2,7 @@
 
 
 def greet(name):
-    # BUG: ignores the name and always returns the same greeting.
-    return "Hello, World!"
+    name = name.strip()
+    if not name:
+        name = "stranger"
+    return f"Hello, {name}!"
