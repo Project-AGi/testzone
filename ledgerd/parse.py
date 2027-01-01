@@ -8,9 +8,10 @@ def parse_rows(text: str, *, strict: bool = True) -> list[dict]:
     """Parse CSV text. strict=True rejects rows with the wrong arity."""
     lines = text.splitlines()
     rows = []
-    # BUG: assumes a trailing newline and slices off the last data row.
-    for line in lines[1:-1]:
-        cells = line.split(",")
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        cells = [c.strip() for c in line.split(",")]
         if strict and len(cells) != 3:
             raise ValueError(f"ragged row: {line!r}")
         rows.append({"id": int(cells[0]), "customer": cells[1],
