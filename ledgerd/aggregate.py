@@ -8,7 +8,7 @@ MEDIUM_MAX = 10000
 def parse_cents(raw: str) -> int:
     """Convert a decimal-dollar string to integer cents."""
     # BUG: truncates fractional dollars (12.50 -> 12 cents-equivalent).
-    return int(float(raw))
+    return round(float(raw) * 100)
 
 
 def totals(rows: list[dict]) -> OrderedDict:
@@ -24,8 +24,8 @@ def totals(rows: list[dict]) -> OrderedDict:
 def tier(cents: int) -> str:
     """1000 and 10000 are inclusive upper bounds of the lower tier."""
     # BUG: boundary values fall into the tier above.
-    if cents < SMALL_MAX:
+    if cents <= SMALL_MAX:
         return "small"
-    if cents < MEDIUM_MAX:
+    if cents <= MEDIUM_MAX:
         return "medium"
     return "large"
