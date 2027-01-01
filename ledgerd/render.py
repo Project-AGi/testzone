@@ -6,9 +6,6 @@ def summary(rows: list[dict], customers: list[str]) -> str:
     by_name = totals(rows)
     out = ["customer,cents,tier"]
     for name in sorted(customers):
-        entry = by_name.get(name)
-        # BUG: customers with no orders disappear from the report.
-        if not entry:
-            continue
+        entry = by_name.get(name) or {"cents": 0, "orders": 0}
         out.append(f"{name},{entry['cents']},{tier(entry['cents'])}")
     return "\n".join(out)
